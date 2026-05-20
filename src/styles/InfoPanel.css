@@ -1,0 +1,169 @@
+/* InfoPanel Right Side Component Styles */
+
+.infopanel-container {
+  width: var(--info-panel-width);
+  height: 100%;
+  background-color: var(--bg-sidebar);
+  border-left: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  transition: var(--transition-normal);
+  flex-shrink: 0;
+}
+
+/* Sections of InfoPanel */
+.infopanel-section {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.infopanel-section:last-child {
+  border-bottom: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.infopanel-section-title {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--accent-gold-bright);
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.infopanel-section-title svg {
+  color: var(--accent-gold);
+}
+
+/* VIP Member detail card */
+.vip-details-box {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vip-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.vip-detail-label {
+  color: var(--text-muted);
+}
+
+.vip-detail-value {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.vip-detail-value.gold-text {
+  color: var(--accent-gold-bright);
+  font-weight: 600;
+}
+
+/* Shortcuts Button Group */
+.shortcut-buttons-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shortcut-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--border-radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.shortcut-btn:hover {
+  background: rgba(197, 168, 128, 0.06);
+  border-color: rgba(197, 168, 128, 0.2);
+  color: var(--accent-gold-bright);
+  transform: translateX(3px);
+}
+
+.shortcut-btn-icon {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+/* Promoted Events Card */
+.promo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.promo-card {
+  background: linear-gradient(135deg, rgba(23, 29, 37, 0.4) 0%, rgba(16, 20, 25, 0.6) 100%);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--border-radius-md);
+  padding: 14px;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.promo-card:hover {
+  border-color: rgba(197, 168, 128, 0.2);
+  transform: translateY(-2px);
+  background: rgba(197, 168, 128, 0.04);
+}
+
+.promo-tag {
+  font-size: 0.6rem;
+  font-weight: bold;
+  background: rgba(197, 168, 128, 0.15);
+  color: var(--accent-gold-bright);
+  padding: 2px 6px;
+  border-radius: var(--border-radius-sm);
+  width: fit-content;
+  margin-bottom: 8px;
+}
+
+.promo-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.promo-desc {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Tablet & Mobile drawer adjustments */
+@media (max-width: 1024px) {
+  .infopanel-container {
+    position: absolute;
+    right: calc(-1 * var(--info-panel-width));
+    height: 100%;
+    box-shadow: none;
+  }
+  
+  .infopanel-container.open {
+    right: 0;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+  }
+}
